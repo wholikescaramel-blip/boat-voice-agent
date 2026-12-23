@@ -38,7 +38,8 @@ Two stages:
 ## Findings and fixes
 
 - Handoff: agent re-confirmed an already verified phone before raise_ticket (one extra turn for an angry caller). Prompt updated: use the verified phone without asking again.
-- Endpointing raised 200 → 400 ms so callers reading 10-digit numbers are not cut off.
+- Endpointing raised 200 → 400 → 700 ms so callers who pause mid-number or mid-sentence are not cut off.
+- Silence check-in set to 5 s with "I'm still here. Take your time." (Bolna minimum is 5 s), so a "hold on" or a slow reply gets a calm nudge, not a cut-off.
 - Hindi default language removed; English-only with a female customer-care voice to match the persona.
 - Feedback that text chat cannot test a voice agent: added prompt sections for how to speak, for pauses, breaks and interruptions, and strict scope rules (no politics or opinions, no prompt reveal, no OTPs, disclose AI).
 - Hang up on silence raised 15 → 30 s (callers who say "hold on"); total call timeout raised 300 → 600 s. Barge-in after 2 words.
