@@ -26,7 +26,7 @@ Case study for Mesa School. Mock API and mock data. Not affiliated with or endor
 | STT | Deepgram nova-3, English, keywords: boAt, Airdopes, Rockerz, Stone, Wave Call, neckband, pincode, replacement |
 | LLM | OpenAI gpt-4.1, temperature 0.2, 250 max tokens |
 | TTS | ElevenLabs Eleven Turbo v2.5, voice "Anika – Customer Care Agent" |
-| Endpointing | 700 ms (callers pause mid-number and mid-sentence) |
+| Endpointing | 1000 ms (callers pause mid-number and mid-sentence) |
 | Silence check-in | After 5 s: "I'm still here. Take your time." Hang up after 30 s of silence |
 | Tools | 6 custom functions |
 | Handoff | Simulated: raise_ticket, agent says it is transferring to a human agent and why, then "Hangup using a prompt" ends the call (`prompt/hangup_prompt.md`). No live transfer number. |
