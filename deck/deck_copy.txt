@@ -39,11 +39,11 @@ HEADLINE: That call needs four tool calls, and each edge case ends in a ticket
 NOTES: Other branches: no pickup at the pincode leads to a ticket; damaged on arrival, wrong item, refund or an angry caller leads to a ticket and a transfer to a human.
 
 ## Slide 6
-HEADLINE: Those tool calls run on Bolna with six API tools and a human transfer
+HEADLINE: Those tool calls run on Bolna with six API tools and a human handoff
 - Ears: Deepgram nova-3 with boAt product keywords
 - Brain: OpenAI gpt-4.1 at temperature 0.2
 - Voice: ElevenLabs Turbo v2.5, Indian customer-care voice
-- Hands: six REST tools on the order API, plus Transfer Call
+- Hands: six REST tools on the order API, plus a human handoff
 NOTES: Tools are verify_customer, get_order_status, check_warranty, get_pickup_slots, book_replacement and raise_ticket. Each API reply carries a message written to be spoken. Endpointing is 400 ms so callers can pause mid-number.
 
 ## Slide 7
