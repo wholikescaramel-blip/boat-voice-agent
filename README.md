@@ -23,7 +23,7 @@ Case study for Mesa School. Mock API and mock data. Not affiliated with or endor
 | Agent name | boAt Warranty Replacement - Tara |
 | Agent ID | e570f166-8007-46b0-b25d-4f6993a607e0 |
 | Voice engine | Cascaded (STT → LLM → TTS) |
-| STT | Deepgram nova-3, English, keywords: boAt, Airdopes, Rockerz, Stone, Wave Call, neckband, pincode, replacement |
+| STT | Deepgram Flux (Multilingual), English and Hindi with mid-call switching; end-of-turn threshold 0.7, timeout 2000 ms; keywords: boAt, boat, Airdopes, Rockerz, Stone, Wave Call, neckband, pincode, replacement, double, triple |
 | LLM | OpenAI gpt-4.1, temperature 0.2, 250 max tokens |
 | TTS | ElevenLabs Eleven Turbo v2.5, voice "Anika – Customer Care Agent" |
 | Endpointing | 1000 ms (callers pause mid-number and mid-sentence) |

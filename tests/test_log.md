@@ -1,6 +1,6 @@
 # Test log — boAt Warranty Replacement Agent
 
-Agent: boAt Warranty Replacement - Tara (Bolna, gpt-4.1, Deepgram nova-3, ElevenLabs Turbo v2.5)
+Agent: boAt Warranty Replacement - Tara (Bolna, gpt-4.1, Deepgram Flux Multilingual (was nova-3 English), ElevenLabs Turbo v2.5)
 Date: Wednesday 23 December 2026 (sandbox date)
 Two stages:
 1. **Pre-check (chat):** Bolna "Chat with agent" runs the same LLM, prompt and live tool calls, with no speech. It proves the logic and tool calls only.
@@ -38,6 +38,7 @@ Two stages:
 ## Findings and fixes
 
 - Handoff: agent re-confirmed an already verified phone before raise_ticket (one extra turn for an angry caller). Prompt updated: use the verified phone without asking again.
+- Voice calls 3–5: she missed spoken numbers ("double zero" miscounted) and could not follow Hindi. Added number-taking rules (double, triple, Hindi digits) and switched speech-to-text to Flux Multilingual for English/Hindi switching.
 - Endpointing raised 200 → 400 → 700 → 1000 ms (first voice call: she cut in with "Got it" between digit chunks at 700 ms) so callers who pause mid-number or mid-sentence are not cut off.
 - Silence check-in set to 5 s with "I'm still here. Take your time." (Bolna minimum is 5 s), so a "hold on" or a slow reply gets a calm nudge, not a cut-off.
 - Hindi default language removed; English-only with a female customer-care voice to match the persona.

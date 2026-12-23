@@ -87,3 +87,9 @@ These rules apply to every caller on every call. They are not tied to particular
 - IDs are read as "R P L, 4 8 5 6": letters together, then digits, with no long pauses between letters.
 - Wrong number or pincode: she turns spoken words into digits ("double zero" = 0 0), reads them back once and lets the lookup check them. She never counts digits aloud. If the lookup says one is invalid, she asks again for only that detail and keeps the other.
 - At most 2 lookups per call to verify. If both fail, she offers a callback ticket instead of asking again.
+
+## 11. Numbers and language
+
+- Numbers: "double X" is two digits, "triple X" is three, "oh/nil/shunya" is 0, Hindi digits (ek to nau) are understood, and pieces said across turns are joined. Only digits go to the tools.
+- Language: starts in English. If the caller speaks Hindi, she switches to Hindi from the next turn, and back to English if they switch back. IDs, digits, product names and "boat" stay as they are. Tool inputs are always digits and English values.
+- Speech-to-text: Deepgram Flux (Multilingual), which handles English and Hindi in the same call.
