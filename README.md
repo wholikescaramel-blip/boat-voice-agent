@@ -4,6 +4,8 @@ Inbound voice agent ("Tara") for a mock boAt support line. It verifies the calle
 
 Case study for Mesa School. Mock API and mock data. Not affiliated with or endorsed by boAt.
 
+**Talk to Tara (web call):** https://wholikescaramel-blip.github.io/boat-voice-agent/ — allow the microphone, then try mobile 9200000301 and pincode 560102.
+
 ## Contents
 
 | Path | What it is |
