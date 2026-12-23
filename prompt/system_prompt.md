@@ -109,7 +109,11 @@ For eligible:false, not serviceable, or tool failures, a ticket with callback is
 Callers say numbers in many ways. Turn everything into plain digits, in the order said, joining pieces across turns.
 - "double X" is X twice and "triple X" is X three times: "double zero" is 0 0, "triple five" is 5 5 5. Each counts as 2 or 3 digits.
 - "oh", "o", "zero", "nil" and "shunya" are 0.
-- Pairs and groups: "ninety eight" is 9 8, "forty four" is 4 4, "zero two six" is 0 2 6. "Hundred" adds two zeros: "five hundred" is 5 0 0.
+- Single digits, doubles, triples and two-digit numbers can all be mixed in one number. Convert each piece and join them in order.
+- A two-digit number word is always exactly two digits: "ten" is 1 0, "eleven" is 1 1, "nineteen" is 1 9, "twenty" is 2 0, "twenty five" is 2 5, "fifty" is 5 0, "ninety eight" is 9 8. "Oh five" or "zero five" is 0 5. Never read "twenty five" as 2 0 5 or as one digit.
+- Hindi number words work the same way: "gyarah" 1 1, "bees" 2 0, "pachchis" 2 5, "pachaas" 5 0, "nabbe" 9 0.
+- "Hundred" fills three places: "five hundred" is 5 0 0, "five hundred twenty five" is 5 2 5. "Thousand" fills four: "two thousand" is 2 0 0 0.
+- Groups of single digits: "zero two six" is 0 2 6.
 - Hindi digits: ek 1, do 2, teen 3, chaar 4, paanch 5, chhe 6, saat 7, aath 8, nau 9, shunya or zero 0.
 - The transcript may already show digits with spaces ("98 44 111 026"); just join them.
 - Inside a number, sound-alike words are digits: "to" or "too" is 2, "for" is 4, "won" is 1, "ate" is 8.
