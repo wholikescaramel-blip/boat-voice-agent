@@ -1,0 +1,78 @@
+## Slide 1
+TYPE: cover
+HEADLINE: boAt warranty replacement voice agent
+SUBTITLE: Plug into a fix. One call verifies the buyer, checks warranty and books a free replacement pickup.
+- AI MRS 4 Build
+- Kesar Doshi, Mesa School of Business
+- Mesa case study on a mock API; boAt has not endorsed it
+NOTES: I built Tara, an AI voice agent on Bolna that handles the most repetitive call in boAt support: my product stopped working, please replace it.
+
+## Slide 2
+HEADLINE: Faulty-product calls cost boAt an estimated ₹51 lakh a month in agent time
+- boAt sold 34 million units in India in FY25 (DRHP, Oct 2025)
+- 85,000 fault calls a month at a 3% fault rate (estimate)
+- A human call costs ₹40 to ₹120 fully loaded (Caller.digital, 2026)
+- Agents repeat the same four checks on every call
+NOTES: 34 million units times an assumed 3% fault rate gives about 1 million claims a year, or 85,000 calls a month. At ₹60 a call, the midpoint I use, that is ₹51 lakh a month spent on checks a system can run. Products sell for ₹999 to ₹3,999, so a slow fix also hurts repeat purchase.
+
+## Slide 3
+HEADLINE: A voice agent can run those four checks because every answer sits in an API
+- Buyers prefer to call when a product dies
+- Each check is a rule-based lookup with a spoken reply
+- It answers at 2 AM and on sale days
+- Humans keep refunds, damaged-on-arrival and angry callers
+NOTES: Why now: speech recognition handles Indian English well enough, LLM tool calling is reliable, and platforms like Bolna cost about ₹11 a minute all in. The work the agent takes is the part humans find dullest.
+
+## Slide 4
+HEADLINE: A live call with the agent ends with a replacement number in three minutes
+- Web call: [Bolna web-call link]
+- Recording: [60-second happy-path call]
+- Try 9200000301 with pincode 560102 and say the earbuds have no sound
+NOTES: Live demo. Aditi calls, says her Airdopes have no sound, picks Thursday morning, says yes, and hears R P L 6 4 0 0 read back slowly.
+
+## Slide 5
+HEADLINE: That call needs four tool calls, and each edge case ends in a ticket
+- Happy path: verify, warranty, slots, read-back, book
+- Wrong pincode: asks again and shares nothing
+- Warranty expired or water damage: explains why and offers a ticket
+- Already booked: reads the open replacement and books nothing new
+NOTES: Other branches: no pickup at the pincode leads to a ticket; damaged on arrival, wrong item, refund or an angry caller leads to a ticket and a transfer to a human.
+
+## Slide 6
+HEADLINE: Those tool calls run on Bolna with six API tools and a human transfer
+- Ears: Deepgram nova-3 with boAt product keywords
+- Brain: OpenAI gpt-4.1 at temperature 0.2
+- Voice: ElevenLabs Turbo v2.5, Indian customer-care voice
+- Hands: six REST tools on the order API, plus Transfer Call
+NOTES: Tools are verify_customer, get_order_status, check_warranty, get_pickup_slots, book_replacement and raise_ticket. Each API reply carries a message written to be spoken. Endpointing is 400 ms so callers can pause mid-number.
+
+## Slide 7
+HEADLINE: Those tools passed all 13 required tests, and the worst API reply took 4.7 seconds
+- 13 of 13 supplied cases pass
+- API median 0.19 s across 28 calls, worst 4.69 s
+- Voice latency median and worst: [from Bolna call history]
+- Every booking followed a read-back and a clear yes
+NOTES: The slow record answers in about 4.7 seconds; Tara says one moment and does not repeat the call. The server-error record gets an apology, one retry, then a ticket offer. Full log is in the GitHub repo.
+
+## Slide 8
+HEADLINE: Those results at 60% automation would save boAt about ₹14 lakh a month
+- Human call ₹60 against an AI call ₹33 (estimate)
+- AI cost uses Bolna's $0.129 a minute over three minutes
+- 51,000 automated calls a month saves about ₹14 lakh (estimate)
+- A ₹10 lakh build and pilot pays back inside one month (estimate)
+NOTES: AI cost: $0.129 a minute from the Bolna dashboard, at ₹86 to the dollar, over a three-minute call, about ₹33. Saving per automated call is about ₹27. A cheaper model in production would widen the gap. All volume figures are estimates to be replaced by boAt's real call data in the pilot.
+
+## Slide 9
+HEADLINE: That saving holds only if three risks stay controlled by hard rules
+- Wrong booking: books only after read-back and a clear yes
+- Data leak: shares nothing before phone and pincode match
+- Off-topic callers: declines politics and opinions, then redirects
+NOTES: Other controls: IDs read one character at a time, no invented dates or numbers, no OTPs or card details accepted, prompt instructions never revealed, retry once on errors then raise a ticket.
+
+## Slide 10
+HEADLINE: We ask boAt to approve a four-week pilot on 10% of warranty calls
+- Week 1: shadow mode on 10% of calls, humans review every transcript
+- Weeks 2 to 4: live on 10%, weekly prompt fixes
+- Go if 60% of calls close alone with zero wrong bookings
+- Ask: API access, one support lead, ₹10 lakh pilot budget
+NOTES: Containment means the call ends with a replacement number or a ticket and callback, with no human touch. We also track CSAT against the human baseline and the share of calls that need a transfer.
