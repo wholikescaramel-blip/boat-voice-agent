@@ -1,0 +1,84 @@
+=== GET customers?phone=9200000301&pincode=560102
+HTTP 200 | 0.394939s
+{"verified":true,"phone":"9200000301","name":"Aditi Menon","pincode":"560102","orders":[{"order_id":"BOAT-482301","product":"wireless earbuds","model":"Airdopes 141","price_inr":1299,"status":"delivered","delivered_on":"2026-06-10","warranty_till":"2027-06-09","expected_delivery":null,"cancelled_on":null},{"order_id":"BOAT-482302","product":"Bluetooth speaker","model":"Stone 352","price_inr":1799,"status":"delivered","delivered_on":"2025-11-02","warranty_till":"2026-11-01","expected_delivery":null,"cancelled_on":null}],"message":"Thank you, Aditi. I can see 2 orders: the Airdopes 141 wireless earbuds, which was delivered on Wednesday, 10 June 2026 and the Stone 352 Bluetooth speaker, which was delivered on Sunday, 2 November 2025. Which one are you calling about?"}
+=== GET customers?phone=9200000301&pincode=110001
+HTTP 200 | 0.170989s
+{"verified":false,"phone":"9200000301","message":"The details do not match our record. Please say the delivery pincode again."}
+=== GET customers?phone=9200000404&pincode=560102
+HTTP 404 | 0.208903s
+{"error":"CUSTOMER_NOT_FOUND","message":"I could not find any order with this phone number.","found":false}
+=== GET customers?phone=9200000500&pincode=560102
+HTTP 500 | 0.189323s
+{"error":"UPSTREAM_ERROR","message":"The order system is not responding right now. Please try again in a minute."}
+=== GET customers?phone=9200000450&pincode=560001
+HTTP 200 | 4.690776s
+{"verified":true,"phone":"9200000450","name":"Demo Test","pincode":"560001","orders":[{"order_id":"BOAT-482308","product":"wireless earbuds","model":"Airdopes 141","price_inr":1299,"status":"delivered","delivered_on":"2026-07-01","warranty_till":"2027-06-30","expected_delivery":null,"cancelled_on":null}],"message":"Thank you, Demo. I can see your order for the Airdopes 141 wireless earbuds, which was delivered on Wednesday, 1 July 2026."}
+=== GET customers?phone=9200000302&pincode=400053
+HTTP 200 | 0.191285s
+{"verified":true,"phone":"9200000302","name":"Rajesh Nair","pincode":"400053","orders":[{"order_id":"BOAT-482303","product":"wireless headphones","model":"Rockerz 450","price_inr":1499,"status":"delivered","delivered_on":"2026-09-15","warranty_till":"2027-09-14","expected_delivery":null,"cancelled_on":null}],"message":"Thank you, Rajesh. I can see your order for the Rockerz 450 wireless headphones, which was delivered on Tuesday, 15 September 2026."}
+=== GET customers?phone=9200000303&pincode=110017
+HTTP 200 | 0.178446s
+{"verified":true,"phone":"9200000303","name":"Pooja Iyer","pincode":"110017","orders":[{"order_id":"BOAT-482304","product":"smartwatch","model":"Wave Call 2","price_inr":1999,"status":"in_transit","delivered_on":null,"warranty_till":null,"expected_delivery":"2026-12-26","cancelled_on":null},{"order_id":"BOAT-482307","product":"Bluetooth speaker","model":"Stone 1200","price_inr":3999,"status":"cancelled","delivered_on":null,"warranty_till":null,"expected_delivery":null,"cancelled_on":"2026-12-05"}],"message":"Thank you, Pooja. I can see 2 orders: the Wave Call 2 smartwatch, which is on the way and should reach you by Saturday, 26 December and the Stone 1200 Bluetooth speaker, which was cancelled on Saturday, 5 December 2026. Which one are you calling about?"}
+=== GET customers?phone=9200000304&pincode=500081
+HTTP 200 | 0.196216s
+{"verified":true,"phone":"9200000304","name":"Imran Shaikh","pincode":"500081","orders":[{"order_id":"BOAT-482305","product":"wireless earbuds","model":"Airdopes 161","price_inr":1099,"status":"delivered","delivered_on":"2026-08-20","warranty_till":"2027-08-19","expected_delivery":null,"cancelled_on":null}],"message":"Thank you, Imran. I can see your order for the Airdopes 161 wireless earbuds, which was delivered on Thursday, 20 August 2026."}
+=== GET customers?phone=9200000305&pincode=799001
+HTTP 200 | 0.186251s
+{"verified":true,"phone":"9200000305","name":"Karan Bhatia","pincode":"799001","orders":[{"order_id":"BOAT-482306","product":"neckband","model":"Rockerz 255 Pro Plus","price_inr":1199,"status":"delivered","delivered_on":"2026-10-05","warranty_till":"2027-10-04","expected_delivery":null,"cancelled_on":null}],"message":"Thank you, Karan. I can see your order for the Rockerz 255 Pro Plus neckband, which was delivered on Monday, 5 October 2026."}
+=== GET orders?order_id=BOAT-482304
+HTTP 200 | 0.186323s
+{"order_id":"BOAT-482304","product":"smartwatch","model":"Wave Call 2","price_inr":1999,"status":"in_transit","delivered_on":null,"warranty_till":null,"expected_delivery":"2026-12-26","cancelled_on":null,"message":"Your Wave Call 2 smartwatch, order B O A T 4 8 2 3 0 4, is on the way and should reach you by Saturday, 26 December. It cost 1,999 rupees."}
+=== GET orders?order_id=BOAT-482307
+HTTP 200 | 0.213626s
+{"order_id":"BOAT-482307","product":"Bluetooth speaker","model":"Stone 1200","price_inr":3999,"status":"cancelled","delivered_on":null,"warranty_till":null,"expected_delivery":null,"cancelled_on":"2026-12-05","message":"Your Stone 1200 Bluetooth speaker, order B O A T 4 8 2 3 0 7, was cancelled on Saturday, 5 December 2026. It cost 3,999 rupees."}
+=== GET orders?order_id=482301
+HTTP 200 | 0.194353s
+{"order_id":"BOAT-482301","product":"wireless earbuds","model":"Airdopes 141","price_inr":1299,"status":"delivered","delivered_on":"2026-06-10","warranty_till":"2027-06-09","expected_delivery":null,"cancelled_on":null,"message":"Your Airdopes 141 wireless earbuds, order B O A T 4 8 2 3 0 1, was delivered on Wednesday, 10 June 2026. It cost 1,299 rupees. The warranty is valid till Wednesday, 9 June 2027."}
+=== GET orders?order_id=BOAT-999999
+HTTP 404 | 0.176018s
+{"error":"ORDER_NOT_FOUND","message":"I could not find order B O A T 9 9 9 9 9 9."}
+=== GET warranty?order_id=BOAT-482301&issue=no_sound
+HTTP 200 | 0.187818s
+{"order_id":"BOAT-482301","issue":"no_sound","eligible":true,"reason":"in_warranty","warranty_till":"2027-06-09","message":"Good news. Your Airdopes 141 is under warranty till Wednesday, 9 June 2027 and this issue is covered. I can arrange a free replacement. We pick up the faulty unit from your address."}
+=== GET warranty?order_id=BOAT-482302&issue=not_charging
+HTTP 200 | 0.191093s
+{"order_id":"BOAT-482302","issue":"not_charging","eligible":false,"reason":"warranty_expired","warranty_till":"2026-11-01","message":"I am sorry, the warranty on your Stone 352 ended on Sunday, 1 November 2026, so it is not covered."}
+=== GET warranty?order_id=BOAT-482303&issue=water_damage
+HTTP 200 | 0.172960s
+{"order_id":"BOAT-482303","issue":"water_damage","eligible":false,"reason":"not_covered","warranty_till":"2027-09-14","message":"I am sorry, water damage is not covered by the warranty. I can raise a ticket so a specialist calls you about repair options."}
+=== GET warranty?order_id=BOAT-482305&issue=no_sound
+HTTP 409 | 0.204828s
+{"error":"REPLACEMENT_EXISTS","message":"There is already a replacement, R P L 1 7 3 1, for this order. The pickup is on Thursday, 24 December in the morning.","replacement_id":"RPL-1731","pickup_date":"2026-12-24","slot":"morning"}
+=== GET warranty?order_id=BOAT-482306&issue=bluetooth_pairing
+HTTP 200 | 0.185410s
+{"order_id":"BOAT-482306","issue":"bluetooth_pairing","eligible":true,"reason":"in_warranty","warranty_till":"2027-10-04","message":"Good news. Your Rockerz 255 Pro Plus is under warranty till Monday, 4 October 2027 and this issue is covered. I can arrange a free replacement. We pick up the faulty unit from your address."}
+=== GET warranty?order_id=BOAT-482304&issue=no_sound
+HTTP 200 | 0.172403s
+{"order_id":"BOAT-482304","issue":"no_sound","eligible":false,"reason":"not_delivered","warranty_till":null,"message":"This order is on the way and should reach you by Saturday, 26 December, so a replacement is not possible yet."}
+=== GET warranty?order_id=BOAT-482301&issue=broken
+HTTP 422 | 0.184752s
+{"error":"BAD_REQUEST","message":"The field 'issue' is not one of: no_sound, not_charging, bluetooth_pairing, battery_drain, physical_damage, water_damage.","field":"issue"}
+=== GET pickup-slots?pincode=560102
+HTTP 200 | 0.215630s
+{"pincode":"560102","serviceable":true,"slots":[{"date":"2026-12-24","slot":"morning","window":"10 AM to 1 PM"},{"date":"2026-12-24","slot":"afternoon","window":"1 PM to 5 PM"},{"date":"2026-12-24","slot":"evening","window":"5 PM to 8 PM"},{"date":"2026-12-26","slot":"afternoon","window":"1 PM to 5 PM"},{"date":"2026-12-28","slot":"morning","window":"10 AM to 1 PM"},{"date":"2026-12-28","slot":"evening","window":"5 PM to 8 PM"}],"message":"We can pick up on Thursday, 24 December in the morning or afternoon or evening, Saturday, 26 December in the afternoon and Monday, 28 December in the morning or evening. Which day and time suit you?"}
+=== GET pickup-slots?pincode=799001
+HTTP 200 | 0.185839s
+{"pincode":"799001","serviceable":false,"slots":[],"message":"Sorry, we do not offer doorstep pickup at pincode 7 9 9 0 0 1 yet. You can courier the product to our service centre, or I can raise a ticket so a specialist calls you."}
+=== POST replacements {"order_id":"BOAT-482301","issue":"no_sound","pickup_date":"2026-12-26","slot":"morning"}
+HTTP 409 | 0.171137s
+{"error":"SLOT_NOT_AVAILABLE","message":"That pickup time is not available. We can pick up on Thursday, 24 December in the morning or afternoon or evening, Saturday, 26 December in the afternoon and Monday, 28 December in the morning or evening.","available":[{"date":"2026-12-24","slots":["morning","afternoon","evening"]},{"date":"2026-12-26","slots":["afternoon"]},{"date":"2026-12-28","slots":["morning","evening"]}]}
+=== POST replacements {"order_id":"BOAT-482302","issue":"not_charging","pickup_date":"2026-12-24","slot":"morning"}
+HTTP 409 | 0.173743s
+{"error":"NOT_ELIGIBLE","message":"I am sorry, the warranty on your Stone 352 ended on Sunday, 1 November 2026, so it is not covered.","reason":"warranty_expired"}
+=== POST replacements {"order_id":"BOAT-482305","issue":"no_sound","pickup_date":"2026-12-24","slot":"morning"}
+HTTP 409 | 0.170041s
+{"error":"REPLACEMENT_EXISTS","message":"There is already a replacement, R P L 1 7 3 1, for this order. The pickup is on Thursday, 24 December in the morning.","replacement_id":"RPL-1731","pickup_date":"2026-12-24","slot":"morning"}
+=== POST replacements {"order_id":"BOAT-482306","issue":"bluetooth_pairing","pickup_date":"2026-12-24","slot":"morning"}
+HTTP 409 | 0.183009s
+{"error":"PICKUP_NOT_AVAILABLE","message":"Sorry, we do not offer doorstep pickup at pincode 7 9 9 0 0 1 yet. I can raise a ticket so a specialist calls you about a courier drop-off."}
+=== POST tickets {"phone":"9200000302","order_id":"BOAT-482303","reason":"rude","summary":"test"}
+HTTP 422 | 0.203048s
+{"error":"BAD_REQUEST","message":"The field 'reason' is not one of: damaged_on_arrival, wrong_item, refund_request, angry_customer, other.","field":"reason"}
+=== POST tickets {"phone":"9200000302","order_id":"","reason":"other","summary":"API test with empty order id"}
+HTTP 200 | 0.210744s
+{"created":true,"ticket_id":"TKT-6335","phone":"9200000302","order_id":null,"reason":"other","priority":"P2","callback":"within 4 hours","message":"I have raised ticket T K T 6 3 3 5. A specialist will call you within 4 hours."}

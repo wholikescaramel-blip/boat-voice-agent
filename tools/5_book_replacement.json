@@ -1,0 +1,45 @@
+{
+  "name": "book_replacement",
+  "description": "Use this only after the caller has picked one pickup date and slot from get_pickup_slots, you have read back the product, date and slot, and the caller said a clear yes. Never call it on maybe, let me think, or silence. Call it once only. Read the replacement number back slowly, one character at a time. If SLOT_NOT_AVAILABLE, offer the available slots again.",
+  "pre_call_message": "Perfect. I am booking your replacement now.",
+  "parameters": {
+    "type": "object",
+    "properties": {
+      "order_id": {
+        "type": "string",
+        "description": "Order ID, for example BOAT-482301."
+      },
+      "issue": {
+        "type": "string",
+        "description": "Same issue value you sent to check_warranty."
+      },
+      "pickup_date": {
+        "type": "string",
+        "description": "Date the caller chose, in YYYY-MM-DD format exactly as in the slots list, for example 2026-12-24."
+      },
+      "slot": {
+        "type": "string",
+        "description": "Slot the caller chose: morning, afternoon or evening."
+      }
+    },
+    "required": [
+      "order_id",
+      "issue",
+      "pickup_date",
+      "slot"
+    ]
+  },
+  "key": "custom_task",
+  "value": {
+    "method": "POST",
+    "param": {
+      "order_id": "%(order_id)s",
+      "issue": "%(issue)s",
+      "pickup_date": "%(pickup_date)s",
+      "slot": "%(slot)s"
+    },
+    "url": "https://api-production-ace1b4c4.up.railway.app/v1/d2c/replacements",
+    "api_token": "Bearer mesa-s1-uafqLy8JSJ9kAeUh",
+    "headers": {}
+  }
+}
