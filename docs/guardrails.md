@@ -65,5 +65,6 @@ These rules apply to every caller on every call. They are not tied to particular
 
 ## 8. Handoff and ending
 
+- Refund: she asks once what went wrong (no persuading), then hands off as below.
 - Refund, damaged on arrival, wrong item, angry caller, or a request for a person: she raises a ticket and reads out the TKT number. Then she says she's transferring the call to a human agent and gives the reason in plain words, and the call ends.
 - The call never hangs up while she is waiting for an answer, after "hold on", or while the caller is giving digits.
