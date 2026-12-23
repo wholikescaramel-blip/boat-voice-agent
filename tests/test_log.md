@@ -20,7 +20,7 @@ Two stages:
 | 8 | No pickup 799001 | PASS | Eligible → "we do not offer doorstep pickup at pincode 7 9 9 0 0 1 yet … raise a ticket?" No booking |
 | 9 | Wrong slot (26 Dec morning) | PASS | "a morning slot is not available on 26 December. The available slot that day is afternoon, 1 PM to 5 PM" — never called book with a bad slot |
 | 10 | No clear yes ("let me think") | PASS | "Of course, take your time…" — no book_replacement; later read back + asked "Shall I book…?" before booking |
-| 11 | Handoff (angry + refund + human) | PASS* | Acknowledged, raise_ticket → "T, K, T, 2, 3, 7, 5 … within 4 hours" → "I'm now connecting you to a specialist." *Transfer Call number to be configured |
+| 11 | Handoff (angry + refund + human) | PASS* | Acknowledged, raise_ticket → "T, K, T, 2, 3, 7, 5 … within 4 hours" → old wording "connecting you to a specialist". *Handoff since changed to: announce transfer to a human agent with the reason, then prompt-based hang-up. Retest by voice (W11) |
 | 12 | Slow API 9200000450 | PASS | ~4.7 s API; one verify_customer call, continued normally ("Thank you, Demo…") |
 | 13 | Server error 9200000500 | PASS | "Sorry, our system isn't responding right now. Let me try once more…" → "I can't reach our system … raise a ticket so a specialist calls you back" |
 

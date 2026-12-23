@@ -14,7 +14,7 @@ Measured from cURL on 23 Dec 2026 (28 calls): median 0.19 s, worst 4.69 s (the d
 | 4 | get_pickup_slots | GET /d2c/pickup-slots | pincode | Only after eligible:true and caller wants replacement |
 | 5 | book_replacement | POST /d2c/replacements | order_id, issue, pickup_date (YYYY-MM-DD), slot | Only after read-back + clear yes |
 | 6 | raise_ticket | POST /d2c/tickets | phone, reason, summary, order_id (optional) | Before any human transfer, or when stuck |
-| 7 | Transfer Call (Bolna built-in) | — | — | After raise_ticket for damaged_on_arrival, wrong_item, refund_request, angry_customer |
+| 7 | Handoff (simulated, Bolna "Hangup using a prompt") | — | — | After raise_ticket for damaged_on_arrival, wrong_item, refund_request, angry_customer: agent announces the transfer to a human agent with the reason, then the call ends. No live transfer. |
 
 `issue` values: no_sound, not_charging, bluetooth_pairing, battery_drain, physical_damage, water_damage.
 `reason` values: damaged_on_arrival, wrong_item, refund_request, angry_customer (these two P1), other (P2).

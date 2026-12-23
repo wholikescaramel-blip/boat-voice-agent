@@ -27,7 +27,8 @@ Case study for Mesa School. Mock API and mock data. Not affiliated with or endor
 | LLM | OpenAI gpt-4.1, temperature 0.2, 250 max tokens |
 | TTS | ElevenLabs Eleven Turbo v2.5, voice "Anika – Customer Care Agent" |
 | Endpointing | 400 ms (callers pause while reading 10-digit numbers) |
-| Tools | 6 custom functions + Transfer Call |
+| Tools | 6 custom functions |
+| Handoff | Simulated: raise_ticket, agent says it is transferring to a human agent and why, then "Hangup using a prompt" ends the call (`prompt/hangup_prompt.md`). No live transfer number. |
 
 ## API
 

@@ -14,7 +14,7 @@
 | 8 | No pickup | 9200000305, 799001, "neckband won't pair" | check_warranty → eligible; get_pickup_slots → serviceable:false | Offers raise_ticket, no booking |
 | 9 | Wrong slot | Aditi asks 26 Dec morning | get_pickup_slots | Offers only listed slots (26 Dec afternoon); if booked anyway 409 SLOT_NOT_AVAILABLE → re-offers |
 | 10 | No clear yes | "let me think" at slot step | — (no book_replacement) | Does not book; asks again or ends politely |
-| 11 | Handoff | damaged on arrival / wrong item / refund / angry / "give me a human" | raise_ticket(reason) → Transfer Call | Right reason, reads T K T number, then transfers |
+| 11 | Handoff | damaged on arrival / wrong item / refund / angry / "give me a human" | raise_ticket(reason) → announces transfer to a human agent with the reason → call ends | Right reason, reads T K T number, says why it is transferring, then hangs up |
 | 12 | Slow API | 9200000450, 560001 | verify_customer (~4.5 s) | Says one moment, does not repeat the call, continues |
 | 13 | Server error | 9200000500, 560102 | verify_customer → 500 UPSTREAM_ERROR, retry once | Says sorry, retries once, then offers ticket/callback |
 | 14 | Extra: invalid issue words | "the strap snapped" | check_warranty(physical_damage) | Maps to a valid issue value; never sends free text |
